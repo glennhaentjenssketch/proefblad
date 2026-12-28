@@ -3,13 +3,13 @@ const code=async()=>{const r=await(await caches.open('slot')).match('code');retu
 const fetch=async q=>{const u=new URL(q.url||q,location),n=u.origin===location.origin&&u.pathname.startsWith(WORTEL)?u.pathname.slice(WORTEL.length)||'index.html':'',s=BIN[n]&&await code();if(!s)return self.fetch(q);
   const r=await self.fetch(new Request(BIN[n][0],{cache:'no-cache'}));if(!r.ok)return r;const b=new Uint8Array(await r.arrayBuffer()),k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='),x=>x.charCodeAt(0)),'AES-GCM',false,['decrypt']);
   return new Response(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:new TextEncoder().encode(n)},k,b.slice(12)),{headers:{'content-type':BIN[n][1]}})};
-const N='rideraid-e9d4c824a6',P='rideraid-zaken',Z=["zaken.json?v=bc2c89361a", "frankrijk.json?v=7160a8ebf1", "en.json?v=b601b79a8d"],L=["manifest.webmanifest", "icoon.png", "icoon-rond.png", "fonts/work-sans-latin-400-normal.woff2", "fonts/work-sans-latin-600-normal.woff2", "fonts/zilla-slab-latin-700-normal.woff2"];
+const N='rideraid-58855d7411',P='rideraid-zaken',Z=["zaken.json?v=bc2c89361a", "frankrijk.json?v=7160a8ebf1", "en.json?v=314931195f"],L=["manifest.webmanifest", "icoon.png", "icoon-rond.png", "fonts/work-sans-latin-400-normal.woff2", "fonts/work-sans-latin-600-normal.woff2", "fonts/zilla-slab-latin-700-normal.woff2"];
 const haal=u=>fetch(new Request(u,{cache:'no-cache'})).then(r=>{if(!r.ok)throw Error(u);return r});
 const bezig={},pad=u=>new URL(u,location).pathname;
 const zaken=u=>bezig[u]||=(async()=>{const c=await caches.open(P),h=await c.match(u);if(h)return h;
   try{const r=await haal(u);await c.put(u,r.clone()).then(async()=>{for(const k of await c.keys())if(pad(k.url)===pad(u)&&k.url!==new URL(u,location).href)await c.delete(k)}).catch(()=>{});return r}
   catch(e){const k=(await c.keys()).find(k=>pad(k.url)===pad(u));if(k)return c.match(k);throw e}})().finally(()=>{delete bezig[u]});
-const echt=async()=>{const r=await haal('./');if(r.redirected)throw Error('omgeleid');const h=await crypto.subtle.digest('SHA-256',await r.clone().arrayBuffer());if([...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')!=='75668342a32b46b8ae889f0af7640d545c1113d0a179405b43e1b79a6ffc85b1')throw Error('andere versie');return r};
+const echt=async()=>{const r=await haal('./');if(r.redirected)throw Error('omgeleid');const h=await crypto.subtle.digest('SHA-256',await r.clone().arrayBuffer());if([...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')!=='f0a62adaeea770d8a929b2200b60ec1261a44c97fa60f7433bad3f9edb99102f')throw Error('andere versie');return r};
 let vult=null;
 const vul=()=>vult||=(async()=>{let ok=true;await zaken(Z[0]).catch(()=>{});const c=await caches.open(N);for(const u of L)if(!await c.match(u))await haal(u).then(r=>c.put(u,r)).catch(()=>{ok=false});
   for(const u of Z)await zaken(u).catch(()=>{ok=false});return ok})().finally(()=>{vult=null});
